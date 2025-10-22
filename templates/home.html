@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <!-- 👋 Welcome Section -->
+  <div class="text-center mb-5">
+    <h1 class="fw-bold display-5 text-dark">Welcome Back, {{ session['username'] }}! 👋</h1>
+    <p class="text-muted fs-5">Glad to see you again. Manage your account and explore your dashboard below.</p>
+  </div>
+
+  <!-- 🌟 Centered Cards Row -->
+  <div class="row justify-content-center g-4 mb-5">
+    <div class="col-md-4 col-lg-3">
+      <div class="card border-0 shadow-lg rounded-4 text-center p-4" style="background: linear-gradient(135deg, #FF9EB5, #E06B80); color: white;">
+        <div class="card-body">
+          <i class="bi bi-briefcase-fill fs-1 mb-3"></i>
+          <h5 class="fw-bold">Your Portfolio</h5>
+          <p class="small">Create and manage your projects easily.</p>
+          <a href="{{ url_for('portfolio') }}" class="btn btn-light btn-sm fw-semibold rounded-pill px-4">Go to Portfolio</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-lg-3">
+      <div class="card border-0 shadow-lg rounded-4 text-center p-4" style="background: linear-gradient(135deg, #E06B80, #FF9EB5); color: white;">
+        <div class="card-body">
+          <i class="bi bi-info-circle-fill fs-1 mb-3"></i>
+          <h5 class="fw-bold">About Page</h5>
+          <p class="small">Learn more about this platform and its features.</p>
+          <a href="{{ url_for('about') }}" class="btn btn-light btn-sm fw-semibold rounded-pill px-4">About</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 💬 Motivation Section -->
+  <div class="text-center">
+    <h4 class="fw-bold text-dark">✨ Keep Creating Amazing Things!</h4>
+    <p class="text-muted">Your journey as a developer or designer starts with one click. Stay consistent and keep learning every day.</p>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="activity2-container">
+    <h1 class="title">Welcome To Flask, Elize Gabrielle 💖</h1>
+    <p class="subtitle">This is Activity 2 — demonstrating how Flask templates and routing work!</p>
+
+    <div class="card">
+        <h2>About This Activity</h2>
+        <p>
+            In this activity, we’re displaying dynamic content using Flask’s <code>render_template</code> function.
+            The message above is generated when you visit the <code>/activity2</code> route in your <code>app.py</code>.
+        </p>
+
+        <ul>
+            <li>Flask uses <code>app.route()</code> to define pages (routes).</li>
+            <li>Each route connects to an HTML template (like this one).</li>
+            <li>We use Jinja templating with <code>{% raw %}{% block content %}{% endraw %}</code> to control what appears here.</li>
+        </ul>
+
+       
+    </div>
+</div>
+{% endblock %}

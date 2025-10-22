@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Portfolio{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center g-4">
+        <!-- ✏️ Edit Portfolio Form -->
+        <div class="col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-4 text-center text-primary">Edit Your Portfolio</h4>
+
+                    <form method="POST" action="{{ url_for('portfolio') }}">
+                        <!-- Full Name -->
+                        <div class="mb-3">
+                            <label for="fullname" class="form-label fw-semibold">Full Name</label>
+                            <input type="text" id="fullname" name="fullname" class="form-control form-control-lg"
+                                placeholder="Enter your full name" required>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label for="description" class="form-label fw-semibold">Description</label>
+                            <textarea id="description" name="description" rows="4" class="form-control form-control-lg"
+                                placeholder="Write a short description..." required></textarea>
+                        </div>
+
+                        <!-- Projects -->
+                        <div class="mb-3">
+                            <label for="project" class="form-label fw-semibold">Project</label>
+                            <input type="text" id="project" name="project" class="form-control form-control-lg"
+                                placeholder="Enter project name" required>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="reset" class="btn btn-outline-secondary btn-lg">
+                                <i class="bi bi-plus-circle me-1"></i> Add Project
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-save me-1"></i> Save Portfolio
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 📜 Portfolio Display -->
+        <div class="col-lg-7">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-4 text-primary">All Portfolios</h4>
+
+                    {% if portfolios %}
+                    <div class="list-group">
+                        {% for p in portfolios %}
+                        <div class="list-group-item list-group-item-action mb-3 rounded-3 shadow-sm">
+                            <h5 class="fw-bold text-dark mb-1">{{ p.fullname }}</h5>
+                            <p class="text-muted mb-2">{{ p.description }}</p>
+                            <p class="mb-0"><strong>Project:</strong> {{ p.project }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info text-center mb-0">
+                        No portfolios yet. Add one above!
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
